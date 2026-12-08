@@ -1,0 +1,94 @@
+% Custom commands -- load in the preamble
+\usepackage{pgfkeys}
+\usepackage{etoolbox}
+\newcommand{\subf}[2]{\makecell[c]{#1\\#2}}
+\newcommand{\allc}{\multicolumn{1}{c|}{-}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\eqbox}[1]{\begin{equation*}\boxed{#1}\end{equation*}}
+\newcommand{\eqfig}[2]{\begin{equation}\label{#1}#2\end{equation}}
+
+%shortcuts for formulas
+\newcommand{\cre}[1]{\hat c_{#1}^{\dagger}}
+\newcommand{\ani}[1]{\hat c_{#1}}
+
+
+\newcommand{\resultbox}[2]{
+    \par\medskip\noindent\fbox{
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+            \textbf{#1}\par\smallskip #2
+        \end{minipage}}
+    \par\medskip
+}
+
+\makeatletter
+\newlength{\sf@fullwidth}
+\pgfkeys{/sf/.is family,/sf,
+    image/.store in=\sf@image, content/.store in=\sf@content,
+    caption/.store in=\sf@caption,label/.store in=\sf@label,
+    width/.store in=\sf@width,options/.store in=\sf@options,
+    placement/.store in=\sf@placement,spacing/.store in=\sf@spacing,
+    layout/.is choice,layout/horizontal/.code={\def\sf@layout{horizontal}},
+    layout/vertical/.code={\def\sf@layout{vertical}},
+    image1/.store in=\sf@imagea,image2/.store in=\sf@imageb,
+    image3/.store in=\sf@imagec,image4/.store in=\sf@imaged,
+    content1/.store in=\sf@contenta,content2/.store in=\sf@contentb,
+    content3/.store in=\sf@contentc,content4/.store in=\sf@contentd,
+    caption1/.store in=\sf@captiona,caption2/.store in=\sf@captionb,
+    caption3/.store in=\sf@captionc,caption4/.store in=\sf@captiond,
+    label1/.store in=\sf@labela,label2/.store in=\sf@labelb,
+    label3/.store in=\sf@labelc,label4/.store in=\sf@labeld}
+
+\newcommand{\sf@defaults}{\pgfkeys{/sf/.cd,image={},content={},caption={},label={},width=\textwidth,options={},placement=H,spacing=1cm,layout=horizontal,
+        image1={},image2={},image3={},image4={},content1={},content2={},content3={},content4={},caption1={},caption2={},caption3={},caption4={},label1={},label2={},label3={},label4={}}}
+
+\newcommand{\sf@begin}[1]{\begin{figure}[#1]\centering}
+
+\newcommand{\sf@graphic}[3]{\includegraphics[width=#1,#2]{#3}}
+
+\newcommand{\sf@render}[4]{\ifdefempty{#1}{\ifdefempty{#2}{\PackageError{scientific-figures}{Missing image or content}{Supply an image path or content.}}{\sf@graphic{#3}{#4}{#2}}}{#1}}
+
+\newcommand{\sf@cap}[2]{\caption{#1}\ifdefempty{#2}{}{\label{#2}}}
+
+\newcommand{\monofig}[1]{\begingroup\sf@defaults\pgfkeys{/sf/.cd,#1}\expandafter\sf@begin\expandafter{\sf@placement}
+    \ifdefempty{\sf@content}{\ifdefempty{\sf@image}{\PackageError{scientific-figures}{Missing image}{Supply image or content.}}{\edef\sf@next{\noexpand\includegraphics[width=\unexpanded\expandafter{\sf@width},\unexpanded\expandafter{\sf@options}]}\sf@next{\sf@image}}}{\sf@content}
+    \sf@cap\sf@caption\sf@label\end{figure}\endgroup}
+
+\newcommand{\sf@panel}[2]{\begin{#1}[b]{\sf@width}\centering
+    \expandafter\sf@render\csname sf@content#2\expandafter\endcsname\csname sf@image#2\endcsname{\linewidth}{}
+    \expandafter\sf@cap\csname sf@caption#2\expandafter\endcsname\csname sf@label#2\endcsname
+    \end{#1}}
+
+\newcommand{\sf@rowbreak}{\par\vspace{\sf@spacing}\noindent\centering}
+
+\newcommand{\sf@sep}{\ifdefstring{\sf@layout}{vertical}{\sf@rowbreak}{\hfill}}
+
+\newcommand{\sf@multi}[4]{%
+    \begingroup
+    \setlength{\sf@fullwidth}{\textwidth}
+    \sf@defaults
+    \pgfkeys{/sf/.cd,width=#1,#2}
+    \expandafter\sf@begin\expandafter{\sf@placement}
+
+    \sf@panel{#3}{a}
+    \sf@sep
+    \sf@panel{#3}{b}
+    #4
+
+    \ifstrequal{#3}{subfigure}
+    {\sf@cap\sf@caption\sf@label}{}
+
+    \end{figure}
+    \endgroup
+}
+
+\newcommand{\duofigcom}[1]{\sf@multi{.49\textwidth}{#1}{subfigure}{}}
+
+\newcommand{\polyfig}[1]{\sf@multi{.49\textwidth}{#1}{minipage}{}}
+
+\newcommand{\triofig}[1]{\sf@multi{.32\textwidth}{#1}{subfigure}{\sf@sep\sf@panel{subfigure}{c}}}
+
+\newcommand{\quadfig}[1]{\sf@multi{.49\textwidth}{#1}{subfigure}{\sf@rowbreak\sf@panel{subfigure}{c}\sf@sep\sf@panel{subfigure}{d}}}
+\makeatother

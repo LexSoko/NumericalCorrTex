@@ -1,0 +1,77 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amstext,amsfonts}
+\usepackage[english]{babel}
+\usepackage{csquotes,pdfpages,geometry}
+\usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{lastpage,float,textcomp,gensymb,physics,graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{siunitx,multicol,makecell,subcaption,doi}
+\usepackage[compress]{cite}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{wrapfig}
+\geometry{
+    a4paper,
+    left=20mm,
+    right=20mm,
+    top=25mm,
+    bottom=25mm
+    }
+
+\graphicspath{{./}{./plots/}{./nudes/}}
+\hypersetup{colorlinks=false}
+
+\definecolor{vscBackground}{HTML}{1E1E1E}
+\definecolor{vscForeground}{HTML}{D4D4D4}
+\definecolor{vscBlue}{HTML}{569CD6}
+\definecolor{vscGreen}{HTML}{6A9955}
+\definecolor{vscOrange}{HTML}{CE9178}
+\definecolor{vscPurple}{HTML}{C586C0}
+
+\lstdefinestyle{vscode}{
+  backgroundcolor=\color{vscBackground},
+  basicstyle=\ttfamily\scriptsize\color{vscForeground},
+  keywordstyle=\color{vscBlue},
+  commentstyle=\color{vscGreen},
+  stringstyle=\color{vscOrange},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{vscBackground},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2
+}
+\input{commands.tex}
+
+\date{\today{}, Location}
+\author{Aleksey Sokolov}
+\title{Dokumentitel}
+
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{\today{} \\ }
+\chead{Aleksey Sokolov\\ }
+\ohead{LU\\ }
+\cfoot{\pagemark \, / \, \pageref{LastPage}}
+
+\begin{document}
+
+\input{chapters/0_titelseite.tex}
+\tableofcontents
+\newpage
+
+%\input{chapters/1_abstract.tex}
+\input{chapters/2_fundamentals.tex}
+%\input{chapters/3_method.tex}
+\input{chapters/4_results.tex}
+%\input{chapters/5_conclusion.tex}
+
+\bibliographystyle{seminarstyle}
+\bibliography{literatur}
+
+\end{document}

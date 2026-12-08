@@ -1,0 +1,22 @@
+{
+    "latex-workshop.intellisense.argumentHint.enabled": true,
+    "latex-workshop.intellisense.package.enabled": true,
+    "latex-workshop.intellisense.includegraphics.preview.enabled": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "latex-workshop.intellisense.command.user": {
+        "monofig{}": "monofig{\n\tcontent = {\\\\includegraphics[width=0.8\\\\textwidth]{${1:plots/}}},\n\tcaption = {${2:Caption}},\n\tlabel = {${3:fig:}}\n}$0",
+        "duofigcom{}": "duofigcom{\n\tcontent1 = {\\\\includegraphics[width=\\\\linewidth]{${1:plots/}}},\n\tcaption1 = {${2:Caption}},\n\tlabel1 = {${3:fig:}},\n\tcontent2 = {\\\\includegraphics[width=\\\\linewidth]{${4:plots/}}},\n\tcaption2 = {${5:Caption}},\n\tlabel2 = {${6:fig:}},\n\tcaption = {${7:Common caption}},\n\tlabel = {${8:fig:}},\n\tlayout = ${9|horizontal,vertical|}\n}$0",
+        "polyfig{}": "polyfig{\n\tcontent1 = {\\\\includegraphics[width=\\\\linewidth]{${1:plots/}}},\n\tcaption1 = {${2:Caption}},\n\tlabel1 = {${3:fig:}},\n\tcontent2 = {\\\\includegraphics[width=\\\\linewidth]{${4:plots/}}},\n\tcaption2 = {${5:Caption}},\n\tlabel2 = {${6:fig:}},\n\tlayout = ${7|horizontal,vertical|}\n}$0",
+        "triofig{}": "triofig{\n\tcontent1 = {\\\\includegraphics[width=\\\\linewidth]{${1:plots/}}},\n\tcaption1 = {${2:Caption}},\n\tlabel1 = {${3:fig:}},\n\tcontent2 = {\\\\includegraphics[width=\\\\linewidth]{${4:plots/}}},\n\tcaption2 = {${5:Caption}},\n\tlabel2 = {${6:fig:}},\n\tcontent3 = {\\\\includegraphics[width=\\\\linewidth]{${7:plots/}}},\n\tcaption3 = {${8:Caption}},\n\tlabel3 = {${9:fig:}},\n\tcaption = {${10:Common caption}},\n\tlabel = {${11:fig:}},\n\tlayout = ${12|horizontal,vertical|}\n}$0",
+        "quadfig{}": "quadfig{\n\tcontent1 = {\\\\includegraphics[width=\\\\linewidth]{${1:plots/}}},\n\tcaption1 = {${2:Caption}},\n\tlabel1 = {${3:fig:}},\n\tcontent2 = {\\\\includegraphics[width=\\\\linewidth]{${4:plots/}}},\n\tcaption2 = {${5:Caption}},\n\tlabel2 = {${6:fig:}},\n\tcontent3 = {\\\\includegraphics[width=\\\\linewidth]{${7:plots/}}},\n\tcaption3 = {${8:Caption}},\n\tlabel3 = {${9:fig:}},\n\tcontent4 = {\\\\includegraphics[width=\\\\linewidth]{${10:plots/}}},\n\tcaption4 = {${11:Caption}},\n\tlabel4 = {${12:fig:}},\n\tcaption = {${13:Common caption}},\n\tlabel = {${14:fig:}},\n\tlayout = ${15|horizontal,vertical|}\n}$0",
+        "subf{}{}": "subf{${1:top}}{${2:bottom}}$0",
+        "code{}": "code{${1:code}}$0",
+        "eqbox{}": "eqbox{${1:equation}}$0",
+        "eqfig{}{}": "eqfig{${1:eq:}}{${2:equation}}$0",
+        "figref{}": "figref{${1:fig:}}$0",
+        "tabref{}": "tabref{${1:tab:}}$0",
+        "secref{}": "secref{${1:sec:}}$0",
+        "resultbox{}{}": "resultbox{${1:Result}}{${2:text}}$0",
+        "allc": "allc"
+    }
+}

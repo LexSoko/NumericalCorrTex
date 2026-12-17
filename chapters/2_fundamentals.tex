@@ -1,2 +1,66 @@
 \section{Fundamentals}
 \label{sec:fundamentals}
+\subsection{Code/Implementation}
+
+\begin{pythoncode}[title={basis generation and sector seperation}]
+    @nb.njit(cache=True)
+    def count_bits(state):
+        Nbits = 0
+        total_bits = np.ceil(np.log2(state+1))
+        for i in range(total_bits):
+            Nbits += state >> i & 1
+        return Nbits
+
+    @nb.njit(inline='always',cache=True)
+    def generate_basis(N, Stot_z):
+        total_basis = np.arange(0,2**N,1, dtype=np.int32)
+        basis = []
+        for b in total_basis:
+            stot = count_bits(b) - N/2
+            if stot == Stot_z:
+                basis.append(b)
+        return basis
+\end{pythoncode}
+\begin{pythoncode}[title={build hamiltonian based on sector}]
+@nb.njit
+def heisenberg_hamiltonian(N,Jz=1.0,Jperp=1.0,Stot_z=0,periodic=True):
+    #maybe parallelize or sparse
+    basis = generate_basis(N,Stot_z)
+    N_basis = len(basis)
+    H = np.zeros((N_basis,N_basis))
+    lookup = {}
+    for i,b in enumerate(basis):
+        lookup[b] = i
+    N_range = N if periodic else N_range = N-1  
+    for i in range(N_basis):
+        b_i = basis[i]
+        for n in range(N_range):
+            n_next = (n+1)%N
+            sz_i = (b_i >> n & 1)^(b_i >> n_next & 1)
+            H[i][i] += (-2*sz_i + 1)*Jz/4
+
+            flipped = b_i ^ (1 << n) ^ (1 << n_next) #XOR if 1 and 1 then 0 if 1 and 0 then 1
+            same = (flipped >> n & 1) == (flipped >> n_next & 1)
+            if not same:
+                j = lookup[flipped]
+                H[i][j] += Jperp/2
+    return H , basis
+
+\end{pythoncode}
+\newpage
+\begin{pythoncode}[title={first step, really dumb to do that seperatly }]
+@nb.njit
+def lanczos_init(H:np.ndarray, x_0_guess:bool = False, x_0_g:np.ndarray = np.array([0,0,0], dtype=np.float64)
+    ):
+    x_0 = x_0_g if x_0_guess else x_0 = init_first_vec(H)
+
+    H_x0 = matvecnp(H,x_0)
+    e_0 = dotnp(x_0,H_x0)
+    x_1_tilde = H_x0 - scalenp(e_0,x_0)
+    x_1_tilde_norm = normnp(x_1_tilde)
+    if x_1_tilde_norm <= 1e-14:
+        return x_0.reshape(1, -1)
+    x_1 = scalenp(1/x_1_tilde_norm,x_1_tilde)
+    x_starting = np.vstack((x_0, x_1))
+    return x_starting
+\end{pythoncode}

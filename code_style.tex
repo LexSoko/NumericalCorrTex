@@ -1,0 +1,78 @@
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+
+\tcbuselibrary{skins,breakable,listings}
+
+% One Dark Pro color palette
+\definecolor{vscodeBG}{HTML}{161A1D}
+\definecolor{vscodeFrame}{HTML}{30363D}
+\definecolor{vscodeHeader}{HTML}{21252B}
+\definecolor{vscodeText}{HTML}{ABB2BF}
+\definecolor{vscodePurple}{HTML}{C678DD}
+\definecolor{vscodeBlue}{HTML}{61AFEF}
+\definecolor{vscodeRed}{HTML}{E06C75}
+\definecolor{vscodeGreen}{HTML}{98C379}
+\definecolor{vscodeOrange}{HTML}{D19A66}
+\definecolor{vscodeYellow}{HTML}{E5C07B}
+\definecolor{vscodeCyan}{HTML}{56B6C2}
+\definecolor{vscodeGray}{HTML}{636D83}
+
+\lstdefinestyle{vscode}{
+    language=Python,
+    basicstyle=\scriptsize\ttfamily\color{vscodeText},
+    keywordstyle=\color{vscodePurple},
+    stringstyle=\color{vscodeGreen},
+    commentstyle=\color{vscodeGray}\itshape,
+    identifierstyle=\color{vscodeRed},
+    numbers=left,
+    numberstyle=\scriptsize\color{vscodeGray},
+    numbersep=8pt,
+    breaklines=true,
+    showstringspaces=false,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    gobble=0,
+    morekeywords={True,False,None,return,import,from,as},
+    emph={np,nb,int,float,range,len,enumerate},
+    emphstyle=\color{vscodeYellow},
+    literate=
+        {0}{{{\color{vscodeOrange}0}}}1
+        {1}{{{\color{vscodeOrange}1}}}1
+        {2}{{{\color{vscodeOrange}2}}}1
+        {3}{{{\color{vscodeOrange}3}}}1
+        {4}{{{\color{vscodeOrange}4}}}1
+        {5}{{{\color{vscodeOrange}5}}}1
+        {6}{{{\color{vscodeOrange}6}}}1
+        {7}{{{\color{vscodeOrange}7}}}1
+        {8}{{{\color{vscodeOrange}8}}}1
+        {9}{{{\color{vscodeOrange}9}}}1
+        {=}{{{\color{vscodeCyan}=}}}1
+        {+}{{{\color{vscodeCyan}+}}}1
+        {-}{{{\color{vscodeCyan}-}}}1
+        {*}{{{\color{vscodeCyan}*}}}1
+        {/}{{{\color{vscodeCyan}/}}}1
+}
+
+\newtcblisting{pythoncode}[1][]{
+    enhanced,
+    breakable,
+    listing only,
+    listing engine=listings,
+    listing options={style=vscode},
+    colback=vscodeBG,
+    colframe=vscodeFrame,
+    colbacktitle=vscodeHeader,
+    coltitle=vscodeText,
+    fonttitle=\small\ttfamily,
+    arc=2.5mm,
+    boxrule=0.5pt,
+    left=8mm,
+    right=3mm,
+    top=3mm,
+    bottom=3mm,
+    before skip=10pt,
+    after skip=10pt,
+    #1
+}

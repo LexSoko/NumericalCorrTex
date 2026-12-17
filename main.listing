@@ -1,0 +1,14 @@
+@nb.njit
+def lanczos_init(H:np.ndarray, x_0_guess:bool = False, x_0_g:np.ndarray = np.array([0,0,0], dtype=np.float64)
+    ):
+    x_0 = x_0_g if x_0_guess else x_0 = init_first_vec(H)
+
+    H_x0 = matvecnp(H,x_0)
+    e_0 = dotnp(x_0,H_x0)
+    x_1_tilde = H_x0 - scalenp(e_0,x_0)
+    x_1_tilde_norm = normnp(x_1_tilde)
+    if x_1_tilde_norm <= 1e-14:
+        return x_0.reshape(1, -1)
+    x_1 = scalenp(1/x_1_tilde_norm,x_1_tilde)
+    x_starting = np.vstack((x_0, x_1))
+    return x_starting

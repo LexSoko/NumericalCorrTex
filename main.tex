@@ -24,28 +24,29 @@
 \graphicspath{{./}{./plots/}{./nudes/}}
 \hypersetup{colorlinks=false}
 
-\definecolor{vscBackground}{HTML}{1E1E1E}
-\definecolor{vscForeground}{HTML}{D4D4D4}
-\definecolor{vscBlue}{HTML}{569CD6}
-\definecolor{vscGreen}{HTML}{6A9955}
-\definecolor{vscOrange}{HTML}{CE9178}
-\definecolor{vscPurple}{HTML}{C586C0}
-
-\lstdefinestyle{vscode}{
-  backgroundcolor=\color{vscBackground},
-  basicstyle=\ttfamily\scriptsize\color{vscForeground},
-  keywordstyle=\color{vscBlue},
-  commentstyle=\color{vscGreen},
-  stringstyle=\color{vscOrange},
-  numbers=left,
-  numberstyle=\tiny\color{gray},
-  numbersep=8pt,
-  frame=single,
-  rulecolor=\color{vscBackground},
-  breaklines=true,
-  showstringspaces=false,
-  tabsize=2
-}
+%\definecolor{vscBackground}{HTML}{1E1E1E}
+%\definecolor{vscForeground}{HTML}{D4D4D4}
+%\definecolor{vscBlue}{HTML}{569CD6}
+%\definecolor{vscGreen}{HTML}{6A9955}
+%\definecolor{vscOrange}{HTML}{CE9178}
+%\definecolor{vscPurple}{HTML}{C586C0}
+%
+%\lstdefinestyle{vscode}{
+%  backgroundcolor=\color{vscBackground},
+%  basicstyle=\ttfamily\scriptsize\color{vscForeground},
+%  keywordstyle=\color{vscBlue},
+%  commentstyle=\color{vscGreen},
+%  stringstyle=\color{vscOrange},
+%  numbers=left,
+%  numberstyle=\tiny\color{gray},
+%  numbersep=8pt,
+%  frame=single,
+%  rulecolor=\color{vscBackground},
+%  breaklines=true,
+%  showstringspaces=false,
+%  tabsize=2
+%}
+\input{code_style.tex}
 \input{commands.tex}
 
 \date{\today{}, Location}
@@ -62,16 +63,16 @@
 \begin{document}
 
 \input{chapters/0_titelseite.tex}
-\tableofcontents
-\newpage
+%\tableofcontents
+%\newpage
 
 %\input{chapters/1_abstract.tex}
-\input{chapters/2_fundamentals.tex}
+%\input{chapters/2_fundamentals.tex}
 %\input{chapters/3_method.tex}
 \input{chapters/4_results.tex}
 %\input{chapters/5_conclusion.tex}
 
-\bibliographystyle{seminarstyle}
-\bibliography{literatur}
+%\bibliographystyle{seminarstyle}
+%\bibliography{literatur}
 
 \end{document}

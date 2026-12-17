@@ -18,5 +18,30 @@
         "secref{}": "secref{${1:sec:}}$0",
         "resultbox{}{}": "resultbox{${1:Result}}{${2:text}}$0",
         "allc": "allc"
-    }
+    },
+    "latex-workshop.latex.outDir": "%DIR%",
+
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-shell-escape",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.formatting.latex": "latexindent",
+
+    "latex-workshop.formatting.latexindent.args": [
+    "-c",
+    "%DIR%/",
+    "%TMPFILE%",
+    "-y=defaultIndent: '%INDENT%'",
+    "-l=%DIR%/localSettings.yaml"
+    ]
 }
